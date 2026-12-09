@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Horizonte Eterno · Cabina synthwave</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#08060e;color:#f9e6db;font:16px system-ui,sans-serif}body{display:grid;place-items:center;overflow:hidden}button,input,a{font:inherit}button,a{color:inherit}button,a,input{touch-action:manipulation}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #6cf4ff;outline-offset:3px}button:disabled{opacity:.5;cursor:default}
+#scene{position:relative;width:min(100vw,177.683vh);aspect-ratio:1672/941;isolation:isolate;overflow:hidden;container-type:inline-size;background:#100916 url(cabina.webp) center/100% 100% no-repeat}
+#road,#gauges{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#wheel{position:absolute;left:12.2%;top:40.595%;width:29.844%;pointer-events:none;transform-origin:51% 50%;will-change:transform}
+.head{position:absolute;left:3.9%;top:1.65%;display:grid;gap:.25cqw;color:#e6dfebbc;opacity:.63;text-shadow:0 1px #35315099,0 -1px #e8d8f722}
+.head strong{font:italic 500 clamp(9.6px,1.4448cqw,29.76px)/1.05 Georgia,serif}
+.head small{margin-left:.83cqw;color:#dcd4e7a6;font:italic 500 clamp(7.2px,.84cqw,16.8px)/1.2 monospace;letter-spacing:.09em}
+#screen{position:absolute;left:47.61%;top:56.38%;width:23.08%;height:22.60%;border-radius:.67cqw;overflow:hidden;background:#070b12;display:grid;place-items:center}
+#media{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;border-radius:inherit;clip-path:inset(0 round .67cqw)}#media[hidden]{display:none}#media iframe{border:0;display:block;width:384px;height:216px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(var(--fit,1));transform-origin:center}#media video{width:100%;height:100%;object-fit:cover}
+#open{width:100%;height:100%;border:0;background:radial-gradient(ellipse at 55% 110%,#351c43,transparent 70%),linear-gradient(135deg,#101825,#080b12);display:grid;place-content:center;text-align:center;gap:.65cqw;color:#ffe2cb}#open span{font:clamp(11px,1.35cqw,28px) Georgia,serif}#open small{font:clamp(8px,.78cqw,17px) monospace;color:#9ce6eb;letter-spacing:.14em}#open b{margin:auto;display:grid;place-items:center;border:1px solid #86607d;border-radius:50%;width:3cqw;height:3cqw;font-size:1.2cqw;background:#230f29}
+#controls{position:absolute;left:47.25%;top:79.4%;width:24.1%;height:2.6%;display:flex;align-items:stretch;justify-content:center;gap:.23cqw;padding:.15cqw .42cqw;border-radius:0 0 .62cqw .62cqw;background:linear-gradient(#56392f,#241921 22%,#19141b);box-shadow:inset 0 1px #d2866760,0 1px 2px #000}#controls[hidden]{display:none}.fullscreen{border:1px solid #754b48;border-radius:5px;background:#120d18e8;padding:.4em .68em;color:#ffdbc5;font:clamp(8px,.83cqw,18px) monospace}
+.volume{text-align:center;display:grid;gap:.28cqw;place-items:center;flex:none}
+#knob{width:4.4cqw;height:4.4cqw;min-width:27px;min-height:27px;border-radius:50%;border:1px solid #bc7954;position:relative;touch-action:none;background:radial-gradient(circle,#11222b 48%,#433139 49% 57%,#6cdde2 59% 62%,#413440 64% 69%,#16121b 71%);box-shadow:0 0 12px #71e7f255,inset 0 0 10px black;cursor:ns-resize}
+#knob i{position:absolute;inset:13%;transform:rotate(var(--rotation));border-radius:50%;background:conic-gradient(from 40deg,#28252d,#79534b,#25232b,#493139,#28252d);box-shadow:inset 0 0 0 1px #9e7762}#knob i::after{content:'';position:absolute;left:47%;top:8%;width:7%;height:22%;border-radius:2px;background:#adffff;box-shadow:0 0 6px cyan}
+.hardware{border:1px solid #0a080d;border-radius:.2cqw;background:linear-gradient(#382932,#241d28 40%,#16121b);box-shadow:inset 0 1px #945f595e,0 1px 2px #000;color:#efb792;text-shadow:0 0 5px #ec895864;font:clamp(7px,.67cqw,15px) monospace;letter-spacing:.12em;min-width:0;padding:0 .35em;line-height:1;white-space:nowrap}
+.hardware:active{background:#130e16;box-shadow:inset 0 1px 3px #000}.hardware:disabled{opacity:.57}
+#controls button{flex:1}
+.trip-cell{min-width:0;display:flex;flex-direction:column;gap:.16cqw;justify-content:space-between}
+.trip-display{display:flex;min-height:0;flex:1;flex-direction:column;justify-content:center;align-items:center;gap:.12cqw;background:radial-gradient(ellipse at 50% 85%,#192625,#080b10 85%);border:1px solid #0a080d;border-radius:.25cqw;box-shadow:inset 0 0 .4cqw #000;padding:.15cqw}
+.trip-display.amber{background:radial-gradient(ellipse at 50% 85%,#291b19,#0b090c 85%)}
+.trip-caption,.trip-details{font:clamp(6px,.66cqw,13px) monospace;white-space:nowrap;letter-spacing:.06em;color:#b7e1d4}
+.trip-caption{font-size:clamp(5px,.58cqw,12px);letter-spacing:.18em}.amber .trip-caption{color:#e9a779}
+.trip-details{display:flex;width:100%;justify-content:center;gap:.38cqw}.trip-details span{color:#ffd09d}
+.trip-display canvas{display:block;width:95%;min-height:0;max-height:49%;object-fit:contain}
+.trip-keys{display:flex;gap:.13cqw;height:1.25cqw;min-height:10px}.trip-keys button{flex:1;font-size:clamp(6px,.56cqw,12px)}
+.fullscreen{position:absolute;right:3%;top:6%;font-size:clamp(9px,.85cqw,18px)}
+dialog{width:min(92vw,510px);max-height:90vh;overflow:auto;background:#15111e;color:#f9e6db;border:1px solid #805063;border-radius:16px;padding:24px;box-shadow:0 20px 90px #000b}dialog::backdrop{background:#090610b8}dialog h1{font:30px Georgia;margin:0 0 16px}dialog label{display:block;margin:12px 0 6px}dialog input{width:100%;border:1px solid #73566e;border-radius:7px;padding:10px;background:#0c101a;color:white}dialog button,dialog a{border:1px solid #80566a;border-radius:7px;background:#301f34;padding:9px 12px;text-decoration:none;display:inline-block}dialog a{color:#a3f3ed}dialog p{font-size:.86rem;color:#d8c4d3}dialog .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#message{min-height:1em;color:#ffc399}#status{position:absolute;left:47.75%;top:88%;width:24%;text-align:center;color:#ffd5ae;font-size:clamp(8px,.83cqw,16px);text-shadow:0 1px 3px black}
+@media(max-width:600px) and (orientation:portrait){.fullscreen{display:none}#open span{font-size:8px}#open small{font-size:6px}}
+
+#mirror{position:absolute;left:41.99%;top:2.86%;width:16.03%;height:6.58%;border-radius:9% / 27%;opacity:.92;pointer-events:none}
+
+.level{font:clamp(7px,.68cqw,15px) monospace;letter-spacing:.12em;color:#e7a984}
+.volume{position:absolute;left:73.8%;top:68.12%;width:4.9%;height:7.95%;align-content:center;gap:.25cqw}
+#knob{width:3.23cqw;height:3.23cqw;min-width:18px;min-height:18px;box-shadow:0 0 .52cqw #71e7f255,inset 0 0 .5cqw black}
+.volume .level{position:absolute;top:94%;font-size:clamp(5px,.55cqw,11px);white-space:nowrap;pointer-events:none}
+.instrument{position:absolute;transform-origin:center}
+#trip{left:79.03%;top:51.90%;width:8.54%;height:5.70%;transform:skewX(-13deg)}
+#clockPanel{left:80.76%;top:69.4%;width:10.06%;height:6.55%;transform:skewX(-8deg)}
+#trip .trip-caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#trip .trip-keys{gap:.17cqw}
+#clockPanel .trip-details{font-size:clamp(6px,.65cqw,13px)}
+#clockPanel .trip-display canvas{width:85%}
+.instrument .trip-cell{height:100%;gap:.16cqw}
+.instrument .trip-display{background:transparent;border:0;box-shadow:none;padding:0;gap:.06cqw}
+.instrument .trip-keys{height:1.14cqw;gap:.10cqw}
+.instrument .trip-keys button{background:linear-gradient(#251b23,#100d15);box-shadow:inset 0 1px #704d475c,0 1px 1px #050408}
+#trip .trip-display canvas{max-height:69%;transform:translateY(.2927cqw)}
+#clockPanel .trip-display canvas{max-height:49%}
+
+#wheelRim{position:absolute;left:12.2%;top:40.595%;width:29.844%;pointer-events:none;transform-origin:51% 50%;will-change:transform}
+#keychain{position:absolute;left:44.05%;top:77.25%;width:1.05%;height:5.45cqw;transform-origin:50% 3%;will-change:transform}
+.key-ring{position:absolute;left:18%;top:0;width:65%;height:18%;border:1px solid #967a70;border-left-color:#382b33;border-bottom-color:#5e4548;border-radius:50%;box-shadow:inset 1px 0 #a284705c,0 1px #251920}
+.key-loop{position:absolute;left:29%;top:13%;width:44%;height:14%;border-radius:26%;border:1px solid #4c3740;background:linear-gradient(100deg,#1b151c,#65504e 45%,#32262c 75%,#171119);transform:rotate(-5deg)}
+.key-fob{position:absolute;left:-70%;top:23%;width:240%;aspect-ratio:1;border:1px solid #1b1019;border-radius:50%;background:radial-gradient(circle at 31% 20%,#8f6e69 0%,#4d3743 12%,#241a27 25%,#100d15 51%,#08060c 76%,#1d111c 100%);box-shadow:0 0 0 1px #09060bc4,1px 2px 3px #000;transform:rotate(-12deg);display:grid;place-items:center}
+.key-fob b{display:grid;place-items:center;width:54%;height:54%;margin:8% 0 0 8%;border-radius:50%;background:radial-gradient(circle at 40% 32%,#d4b9a3,#8e766e 88%);box-shadow:0 0 1px #a67d6a;color:#211821;font:700 clamp(5px,.78cqw,15px)/1 Georgia,serif}
+</style>
+<main id="scene" aria-label="Cabina de Horizonte Eterno">
+<canvas id="road" width="1672" height="941" aria-hidden="true"></canvas>
+<canvas id="gauges" width="1672" height="941" role="img" aria-label="Automatic Driving. Indicadores de velocidad, revoluciones y temperatura"></canvas>
+<div id="keychain" role="img" aria-label="Llavero de bola 8 de la llave de contacto"><span class="key-ring"></span><span class="key-loop"></span><span class="key-fob" aria-hidden="true"><b>8</b></span></div>
+<img id="wheelRim" src="aro.webp" alt="">
+<img id="wheel" src="radios.webp" alt="">
+<canvas id="mirror" width="256" height="68" role="img" aria-label="Vista de la carretera en el retrovisor"></canvas>
+<div class="head"><strong>Horizonte Eterno</strong><small>By www.Lasso-Tech.com</small></div>
+<button class="fullscreen" id="fs">Pantalla completa</button>
+<section id="screen" aria-label="Pantalla multimedia">
+<button id="open" autofocus><b aria-hidden="true">▶</b><span>Elige qué escuchar</span><small>VIDEO · PLAYLIST</small></button>
+<div id="media" hidden></div>
+</section>
+<div id="controls" aria-label="Mandos del reproductor">
+<button class="hardware" id="source" aria-label="Cambiar fuente" title="Cambiar fuente">SRC</button>
+<button class="hardware" id="toggle" aria-label="Reproducir" title="Reproducir" disabled>▶ PLAY</button>
+<button class="hardware" id="next" aria-label="Siguiente video de la playlist" title="Siguiente video de la playlist" hidden disabled>▶▶</button>
+</div>
+<div id="status" role="status"></div>
+<section id="trip" class="instrument" aria-label="Tiempo de conducción">
+<div class="trip-cell">
+<div class="trip-display amber"><div class="trip-caption">CRONÓMETRO</div><canvas id="elapsed" width="156" height="32" role="img" aria-label="Cronómetro"></canvas></div>
+<div class="trip-keys"><button class="hardware" id="startTrip" aria-label="Iniciar cronómetro">START</button><button class="hardware" id="pauseTrip" aria-label="Pausar cronómetro" disabled>PAUSE</button><button class="hardware" id="resetTrip" aria-label="Reiniciar cronómetro">RESET</button></div>
+</div>
+</section>
+<div class="volume"><div id="knob" role="slider" tabindex="0" aria-label="Volumen" aria-valuemin="0" aria-valuemax="100"><i></i></div><div class="level" id="level"></div></div>
+<section id="clockPanel" class="instrument" aria-label="Fecha, hora y temperatura interior">
+<div class="trip-cell">
+<div class="trip-display"><div class="trip-caption">HORA LOCAL</div><canvas id="clock" width="156" height="32" role="img" aria-label="Hora local"></canvas><div class="trip-details"><time id="date"></time><span id="temperature" title="Temperatura interior simulada"></span></div></div>
+</div>
+</section>
+<span role="img" aria-label="Selector automático iluminado en marcha D"></span>
+</main>
+<dialog id="picker">
+<h1>Fuente multimedia</h1>
+<form id="load"><label for="url">Enlace de YouTube o playlist</label><input id="url" type="text" inputmode="url" autocomplete="off" placeholder="https://www.youtube.com/…" required>
+<div class="row"><button id="submit">Cargar</button><button type="button" id="close">Volver al tablero</button></div></form>
+<div class="row"><a id="browse" href="https://www.youtube.com/results?search_query=synthwave+mix" target="_blank" rel="noopener">Buscar en YouTube</a><a href="https://www.youtube.com/feed/playlists" target="_blank" rel="noopener">Mis playlists</a><button type="button" id="local">Abrir audio o video local</button></div>
+<input id="file" type="file" accept="audio/*,video/*" hidden>
+<p id="message" role="status"></p>
+<p>Copia un enlace desde YouTube o elige un archivo local para reproducirlo.</p>
+</dialog>
+<script src="app.js"></script>
+</html>
