@@ -6,6 +6,8 @@ Proyecto de [Lasso-Tech](https://lasso-tech.com/).
 
 ## Cómo iniciar el viaje
 
+[>>> Clic para acceder <<<](https://ledfacil.github.io/horizonte-eterno/)
+
 Abre la pantalla del tablero, pega el enlace de un video o una lista de YouTube y pulsa reproducir. También puedes abrir un archivo de audio o video que tu navegador admita. El tablero ofrece controles de reproducción y volumen, hora local y cronómetro.
 
 En una Smart TV, abre la página con el navegador del televisor. La reproducción empieza con una acción del usuario y la disponibilidad de pantalla completa y del reproductor depende del navegador. Para revisar el proyecto en un computador, ejecuta `python3 -m http.server 8000` desde esta carpeta y abre `http://localhost:8000/`.
