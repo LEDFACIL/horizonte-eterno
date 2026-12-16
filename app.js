@@ -52,7 +52,7 @@ if(typeof ResizeObserver==='function') new ResizeObserver(fitPlayer).observe(ui.
 function setPlaying(value){
   playing=value;
   ui.toggle.textContent=playing?'Ⅱ PAUSE':'▶ PLAY';
-  ui.toggle.title=playing?'Pausar':'Reproducir';
+  ui.toggle.title=playing?'Pause':'Play';
   ui.toggle.setAttribute('aria-label',ui.toggle.title);
 }
 function resetSource(){
@@ -93,7 +93,7 @@ function youtubeApi(){
   iframeApi=new Promise((resolve,reject)=>{
     const tag=document.createElement('script');
     const timer=setTimeout(()=>fail(),12500);
-    function fail(){clearTimeout(timer);tag.remove();iframeApi=null;reject(Error('API de YouTube inaccesible'));}
+    function fail(){clearTimeout(timer);tag.remove();iframeApi=null;reject(Error('YouTube API is unavailable'));}
     window.onYouTubeIframeAPIReady=()=>{clearTimeout(timer);resolve(window.YT);};
     tag.onerror=fail;
     tag.src='https://www.youtube.com/iframe_api';
@@ -103,14 +103,14 @@ function youtubeApi(){
 }
 async function cueYouTube(item){
   const ticket=resetSource();
-  ui.status.textContent='Conectando con YouTube…';
+  ui.status.textContent='Connecting to YouTube…';
   try{
     const yt=await youtubeApi();
     if(ticket!==generation) return;
     const target=document.createElement('div');
     ui.media.append(target);
     const timer=setTimeout(()=>{
-      if(ticket===generation && !ytReady) ui.status.textContent='YouTube demoró en responder. Prueba cargar de nuevo.';
+      if(ticket===generation && !ytReady) ui.status.textContent='YouTube took too long to respond. Try loading again.';
     },12000);
     player=new yt.Player(target,{width:384,height:216,
       playerVars:{playsinline:1,rel:0,origin:location.origin},
@@ -125,7 +125,7 @@ async function cueYouTube(item){
           ui.toggle.disabled=false;
           ui.next.hidden=!item.list;
           ui.next.disabled=!item.list;
-          ui.status.textContent='Listo para reproducir';
+          ui.status.textContent='Ready to play';
           ui.toggle.focus();
         },
         onStateChange(e){
@@ -134,24 +134,24 @@ async function cueYouTube(item){
           if(e.data===1) ui.status.textContent='';
         },
         onAutoplayBlocked(){
-          if(ticket===generation) ui.status.textContent='Presiona Play en el reproductor de YouTube.';
+          if(ticket===generation) ui.status.textContent='Press Play in the YouTube player.';
         },
         onError(e){
           clearTimeout(timer);
           if(ticket!==generation) return;
           setPlaying(false);
-          ui.status.textContent=[101,150].includes(e.data)?'El video no permite reproducción integrada.':e.data===153?'YouTube requiere abrir el prototipo desde su enlace web.':'YouTube no pudo reproducir esta fuente ('+e.data+').';
+          ui.status.textContent=[101,150].includes(e.data)?'This video does not allow embedded playback.':e.data===153?'Open Horizonte Eterno from its web address to play YouTube.':'YouTube could not play this source ('+e.data+').';
         }
       }
     });
   }catch{
-    if(ticket===generation) ui.status.textContent='No se pudo conectar con YouTube. Prueba con otra fuente.';
+    if(ticket===generation) ui.status.textContent='Could not connect to YouTube. Try another source.';
   }
 }
 ui.load.addEventListener('submit',e=>{
   e.preventDefault();
   try{cueYouTube(parseYouTube(ui.url.value.trim()));}
-  catch{ui.message.textContent='Ingresa un enlace válido de un video o una playlist de YouTube.';}
+  catch{ui.message.textContent='Enter a valid YouTube video or playlist URL.';}
 });
 function choose(){
   ui.message.textContent='';
@@ -178,15 +178,15 @@ ui.file.onchange=()=>{
   video.addEventListener('playing',()=>{if(ticket===generation){setPlaying(true);ui.status.textContent='';}});
   video.addEventListener('pause',()=>{if(ticket===generation) setPlaying(false);});
   video.addEventListener('volumechange',()=>{if(ticket===generation && !video.muted && Math.round(video.volume*100)!==volume) setVolume(video.volume*100);});
-  video.addEventListener('error',()=>{if(ticket===generation) ui.status.textContent='Este navegador no pudo abrir el archivo.';});
+  video.addEventListener('error',()=>{if(ticket===generation) ui.status.textContent='This browser could not open the file.';});
   ui.toggle.disabled=false;
   ui.toggle.focus();
-  video.play().catch(()=>{if(ticket===generation) ui.status.textContent='Presiona Play para iniciar.';});
+  video.play().catch(()=>{if(ticket===generation) ui.status.textContent='Press Play to start.';});
   ui.file.value='';
 };
 ui.toggle.onclick=()=>{
   if(media){
-    if(media.paused){media.play().catch(()=>ui.status.textContent='No se pudo iniciar la reproducción.');}
+    if(media.paused){media.play().catch(()=>ui.status.textContent='Could not start playback.');}
     else media.pause();
   }else if(ytReady){
     if(playing) player.pauseVideo(); else player.playVideo();
@@ -198,9 +198,9 @@ ui.fs.onclick=async()=>{
   try{
     if(document.fullscreenElement) await document.exitFullscreen();
     else await document.documentElement.requestFullscreen();
-  }catch{ui.status.textContent='Pantalla completa no disponible en este navegador.';}
+  }catch{ui.status.textContent='Full screen is unavailable in this browser.';}
 };
-document.addEventListener('fullscreenchange',()=>{ui.fs.textContent=document.fullscreenElement?'Salir de pantalla completa':'Pantalla completa';});
+document.addEventListener('fullscreenchange',()=>{ui.fs.textContent=document.fullscreenElement?'Exit full screen':'Full screen';});
 document.addEventListener('keydown',e=>{
   if(e.defaultPrevented || e.target.matches('input,textarea') || !['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)) return;
   const scope=ui.picker.open?ui.picker:ui.scene;
@@ -281,17 +281,17 @@ function drawReadout(display,value,color,label){
 function updateTrip(){
   const now=new Date();
   const time=[now.getHours(),now.getMinutes(),now.getSeconds()].map(pad).join(':');
-  drawReadout(clock,time,'#9ef3df','Hora local '+time);
+  drawReadout(clock,time,'#9ef3df','Local time '+time);
   const date=[now.getDate(),now.getMonth()+1,now.getFullYear()].map(pad).join('/');
   if(ui.date.textContent!==date){
     ui.date.textContent=date;
     ui.date.dateTime=[now.getFullYear(),pad(now.getMonth()+1),pad(now.getDate())].join('-');
   }
-  const temp=(22.5+.8*Math.sin(now.getTime()/180000)).toFixed(1).replace('.',',')+' °C';
+  const temp=(22.5+.8*Math.sin(now.getTime()/180000)).toFixed(1)+' °C';
   if(ui.temperature.textContent!==temp) ui.temperature.textContent=temp;
   const seconds=Math.floor(tripTime()/1000);
   const count=[Math.floor(seconds/3600)%100,Math.floor(seconds/60)%60,seconds%60].map(pad).join(':');
-  drawReadout(elapsedDisplay,count,'#ffd28b','Cronómetro '+count);
+  drawReadout(elapsedDisplay,count,'#ffd28b','Stopwatch '+count);
 }
 ui.startTrip.onclick=()=>{
   if(tripStarted!==null) return;
@@ -868,8 +868,8 @@ function drawBillboard(object,depth,bend,pan,layer){
   road.textAlign='center';
   road.textBaseline='middle';
   road.font='bold 15px monospace';
-  road.fillText('ESPACIO',0,-70);
-  road.fillText('DISPONIBLE',0,-51);
+  road.fillText('AD SPACE',0,-70);
+  road.fillText('AVAILABLE',0,-51);
   road.restore();
 }
 
@@ -1491,7 +1491,7 @@ function frame(now){
   label('KM/H',454,518,'#83bec2',9);
   digits(Math.round(87+2.8*Math.sin(t*.065)),436,533,.64,'#ffb281');
   label('°C',478,548,'#e2a689',10);
-  label('CRUCERO',454,568,'#98d4ce',9);
+  label('CRUISE',454,568,'#98d4ce',9);
   drawWarnings(t);
   requestAnimationFrame(frame);
 }
