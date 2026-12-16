@@ -1071,12 +1071,12 @@ function drawDistantFunnel(event,elapsed,left,extent,bottom,opacity){
   const x=left+event.reach*funnel.position+funnel.drift*easeInOut(life);
   if(x<35||x>extent-65) return;
   const envelope=easeInOut(life/.30)*easeInOut((1-life)/.33);
-  const y=bottom-8;
-  const length=9+funnel.length*easeInOut(life/.40);
-  const bend=Math.sin(life*5+event.phase)*7+funnel.drift*.12;
+  const y=bottom-13;
+  const length=5+funnel.length*easeInOut(life/.40);
+  const bend=Math.sin(life*5+event.phase)*3+funnel.drift*.08;
   const width=funnel.width;
   road.save();
-  road.globalAlpha=opacity*envelope*.77;
+  road.globalAlpha=opacity*envelope*.61;
   const shade=road.createLinearGradient(x-width,y,x+width,y+length);
   shade.addColorStop(0,'#34273b00');
   shade.addColorStop(.26,'#392b3f');
@@ -1091,7 +1091,7 @@ function drawDistantFunnel(event,elapsed,left,extent,bottom,opacity){
   road.quadraticCurveTo(x,y-6,x-width,y);
   road.fill();
   road.globalAlpha*=.58;
-  road.drawImage(cloudSprite,x+bend-25,y+length-5,50,13);
+  road.drawImage(cloudSprite,x+bend-12,y+length-3,24,7);
   road.restore();
 }
 
@@ -1100,20 +1100,26 @@ const drawDistantStorm=occasionalEvent([11,23],[38,85],t=>{
   const hold=between(55,85);
   const fade=between(95,138);
   const flashes=[];
-  for(let at=arrival*.70+between(7,22);at<arrival+hold+fade*.2;at+=between(17,33)){
-    flashes.push({at,x:between(.44,.72),strength:between(.46,.72)});
-  }
-  const lastStrike=arrival+hold+fade*.34;
-  for(let at=arrival*.83+between(8,22);at<lastStrike;at+=between(10,19)){
+  const lastFlash=arrival+hold+fade*.44;
+  let previousZone=Math.floor(between(0,5));
+  for(let at=arrival*.30;at<lastFlash;){
+    const advance=easeInOut((at-arrival*.30)/(arrival*.70));
+    const zone=(previousZone+Math.floor(between(1,5)))%5;
+    previousZone=zone;
+    const lightning=at>arrival*.46 && Math.random()<.22+advance*.27;
     flashes.push({
-      at,x:between(.46,.67),strength:between(.78,.98),
-      offsets:Array.from({length:6},()=>between(-3.1,3.1))
+      at,x:(zone+between(.18,.82))/5,y:between(.26,.76),
+      strength:lightning?between(.79,.99):between(.49,.83),
+      radius:between(37,85),length:between(13,38),
+      duration:lightning?between(.40,.82):between(.68,1.40),
+      offsets:lightning?Array.from({length:6},()=>between(-7,7)):null
     });
+    at+=between(6,11)-advance*4;
   }
   const crossesRoad=Math.random()<.40;
   const funnel=Math.random()<.43?{
     at:arrival*between(.82,1.04),duration:between(39,68),position:between(.45,.64),
-    drift:between(-44,57),width:between(10,18),length:between(12,22)
+    drift:between(-22,28),width:between(5,9),length:between(6,11)
   }:null;
   return {
     start:t,duration:arrival+hold+fade,arrival,hold,fade,flashes,crossesRoad,funnel,
@@ -1154,28 +1160,28 @@ const drawDistantStorm=occasionalEvent([11,23],[38,85],t=>{
   drawDistantFunnel(event,elapsed,left,extent,bottom,opacity);
   for(const flash of event.flashes){
     const age=elapsed-flash.at;
-    if(age<=0||age>=2.5) continue;
-    const bx=left+event.reach*flash.x;
-    if(bx<0 || bx>extent-64) continue;
-    const strength=opacity*flash.strength*easeInOut(age/.24)*(1-easeInOut((age-.33)/2.17));
-    if(!flash.offsets){
-      const glowY=bottom-stormHeight(event,flash.x)*.43;
-      road.save();
-      road.translate(bx,glowY);
-      road.scale(68,14);
-      const cloudGlow=road.createRadialGradient(0,0,0,0,0,1);
-      cloudGlow.addColorStop(0,'#fff0ffe0');
-      cloudGlow.addColorStop(.42,'#e1a6f17e');
-      cloudGlow.addColorStop(1,'#ba8add00');
-      road.globalAlpha=strength*.92;
-      road.fillStyle=cloudGlow;
-      road.fillRect(-1,-1,2,2);
-      road.restore();
-      continue;
-    }
-    const start=bottom-2;
-    const end=344+Math.abs(flash.offsets[1]);
-    const dx=flash.offsets[0]*2.8;
+    if(age<=0||age>=flash.duration || extent<40) continue;
+    const bx=20+(extent-40)*flash.x;
+    const fraction=(bx-left)/event.reach;
+    const cloudHeight=stormHeight(event,fraction);
+    const pulse=easeInOut(age/.08)*(1-easeInOut((age-.12)/(flash.duration-.12)));
+    const strength=opacity*flash.strength*pulse;
+    const glowY=bottom-cloudHeight*flash.y;
+    road.save();
+    road.translate(bx,glowY);
+    road.scale(Math.min(flash.radius,extent*.4),10+cloudHeight*.08);
+    const cloudGlow=road.createRadialGradient(0,0,0,0,0,1);
+    cloudGlow.addColorStop(0,'#fff0ffe0');
+    cloudGlow.addColorStop(.42,'#e1a6f17e');
+    cloudGlow.addColorStop(1,'#ba8add00');
+    road.globalAlpha=strength*.82;
+    road.fillStyle=cloudGlow;
+    road.fillRect(-1,-1,2,2);
+    road.restore();
+    if(!flash.offsets) continue;
+    const start=glowY+cloudHeight*.19;
+    const end=Math.min(349,start+flash.length);
+    const dx=flash.offsets[0]*3.2;
     const dy=end-start;
     road.beginPath();
     road.moveTo(bx,start);
