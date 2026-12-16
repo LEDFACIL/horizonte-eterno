@@ -835,7 +835,68 @@ function drawSilhouette(object,depth,bend,pan,layer,t){
   }
   road.restore();
 }
+const billboardLayer={...roadsideLayers.at(-1),range:11};
+const billboardColors=['#ff89d4','#81e8f3','#ffbf8f'];
+let nextBillboard=between(36,60);
+let billboard;
+
+function drawBillboard(object,depth,bend,pan,layer){
+  const {x,y,scale}=roadsideProjection(object,depth,bend,pan,layer);
+  const left=x-69*scale, right=x+69*scale;
+  const top=y-87*scale, bottom=y-34*scale;
+  if(scale>=.45 && [[left,top],[right,top],[left,bottom],[right,bottom]]
+    .every(([px,py])=>road.isPointInPath(outerGlass,px,py))){
+    const link=ui.billboardLink;
+    link.hidden=false;
+    link.style.left=left/road.canvas.width*100+'%';
+    link.style.top=top/road.canvas.height*100+'%';
+    link.style.width=(right-left)/road.canvas.width*100+'%';
+    link.style.height=(bottom-top)/road.canvas.height*100+'%';
+  }
+  road.save();
+  road.translate(x,y);
+  road.scale(scale,scale);
+  road.fillStyle='#3c2541';
+  road.fillRect(-35,-35,4,35);
+  road.fillRect(31,-35,4,35);
+  road.fillStyle='#1b122b';
+  road.fillRect(-69,-87,138,53);
+  road.strokeStyle=object.color;
+  road.lineWidth=1.5;
+  road.strokeRect(-67,-85,134,49);
+  road.fillStyle=object.color;
+  road.textAlign='center';
+  road.textBaseline='middle';
+  road.font='bold 15px monospace';
+  road.fillText('ESPACIO',0,-70);
+  road.fillText('DISPONIBLE',0,-51);
+  road.restore();
+}
+
+function addVisibleBillboard(visible,distance){
+  if(motion.matches) return;
+  if(!billboard && distance>=nextBillboard){
+    billboard={
+      position:distance*billboardLayer.pace,
+      side:Math.random()<.5?-1:1,
+      lateral:between(560,630),
+      width:138,
+      size:1.14,
+      color:billboardColors[Math.floor(Math.random()*billboardColors.length)]
+    };
+  }
+  if(!billboard) return;
+  const linear=(distance*billboardLayer.pace-billboard.position)/billboardLayer.range;
+  if(linear>=1.2){
+    billboard=null;
+    nextBillboard=distance+between(86,172);
+  }else if(linear>0){
+    visible.push({object:billboard,depth:linear**2.28,billboard:true});
+  }
+}
+
 function drawRoadside(distance,bend,pan,t){
+  ui.billboardLink.hidden=true;
   road.save();
   road.clip(outerGlass);
   for(const [index,layer] of roadsideLayers.entries()){
@@ -870,8 +931,13 @@ function drawRoadside(distance,bend,pan,t){
         previousTower={...tower,line:object.line};
       }
     }
+    if(index===roadsideLayers.length-1) addVisibleBillboard(visible,distance);
     visible.sort((a,b)=>a.depth-b.depth);
-    for(const {object,depth} of visible){
+    for(const {object,depth,billboard:isBillboard} of visible){
+      if(isBillboard){
+        drawBillboard(object,depth,bend,pan,billboardLayer);
+        continue;
+      }
       drawSilhouette(object,depth,bend,pan,layer,t);
       if(depth<.16) continue;
       const {x,y,scale}=roadsideProjection(object,depth,bend,pan,layer);
