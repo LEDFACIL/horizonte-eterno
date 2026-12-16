@@ -268,6 +268,7 @@ function digits(value,x,y,scale,color,display=dash){
 const clock=ui.clock.getContext('2d');
 const elapsedDisplay=ui.elapsed.getContext('2d');
 const pad=value=>String(value).padStart(2,'0');
+const dashboardDateFormat=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric'});
 let tripStarted=null, tripElapsed=0;
 function tripTime(){
   return tripElapsed+(tripStarted===null?0:performance.now()-tripStarted);
@@ -282,7 +283,7 @@ function updateTrip(){
   const now=new Date();
   const time=[now.getHours(),now.getMinutes(),now.getSeconds()].map(pad).join(':');
   drawReadout(clock,time,'#9ef3df','Local time '+time);
-  const date=[now.getDate(),now.getMonth()+1,now.getFullYear()].map(pad).join('/');
+  const date=dashboardDateFormat.format(now);
   if(ui.date.textContent!==date){
     ui.date.textContent=date;
     ui.date.dateTime=[now.getFullYear(),pad(now.getMonth()+1),pad(now.getDate())].join('-');
