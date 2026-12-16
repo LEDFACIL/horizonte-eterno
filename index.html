@@ -7,6 +7,8 @@
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#08060e;color:#f9e6db;font:16px system-ui,sans-serif}body{display:grid;place-items:center;overflow:hidden}button,input,a{font:inherit}button,a{color:inherit}button,a,input{touch-action:manipulation}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #6cf4ff;outline-offset:3px}button:disabled{opacity:.5;cursor:default}
 #scene{position:relative;width:min(100vw,177.683vh);aspect-ratio:1672/941;isolation:isolate;overflow:hidden;container-type:inline-size;background:#100916 url(cabina.webp) center/100% 100% no-repeat}
+/* Expand the whole cab horizontally so the scenery and controls stay aligned. */
+@media (min-aspect-ratio:1672/941){#scene{transform:scaleX(tan(atan2(100vw,177.683vh)))}}
 #road,#gauges{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#wheel{position:absolute;left:12.2%;top:40.595%;width:29.844%;pointer-events:none;transform-origin:51% 50%;will-change:transform}
 .head,.fullscreen{position:absolute;top:1.65%;color:#e6dfebbc;opacity:.63;text-shadow:0 1px #35315099,0 -1px #e8d8f722}
 .head{left:3.9%;display:grid;gap:.25cqw;text-decoration:none}
@@ -30,7 +32,8 @@
 .trip-details{display:flex;width:100%;justify-content:center;gap:.38cqw}.trip-details span{color:#ffd09d}
 .trip-display canvas{display:block;width:95%;min-height:0;max-height:49%;object-fit:contain}
 .trip-keys{display:flex;gap:.13cqw;height:1.25cqw;min-height:10px}.trip-keys button{flex:1;font-size:clamp(6px,.56cqw,12px)}
-.fullscreen{right:3.9%;border:0;background:none;padding:0}
+.fullscreen{right:3.9%;border:0;background:none;padding:0;font-size:clamp(4.8px,.7224cqw,14.88px)}
+.fullscreen::before{content:"";position:absolute;inset:-.35em -.45em -1.1em}
 dialog{width:min(92vw,510px);max-height:90vh;overflow:auto;background:#15111e;color:#f9e6db;border:1px solid #805063;border-radius:16px;padding:24px;box-shadow:0 20px 90px #000b}dialog::backdrop{background:#090610b8}dialog h1{font:30px Georgia;margin:0 0 16px}dialog label{display:block;margin:12px 0 6px}dialog input{width:100%;border:1px solid #73566e;border-radius:7px;padding:10px;background:#0c101a;color:white}dialog button,dialog a{border:1px solid #80566a;border-radius:7px;background:#301f34;padding:9px 12px;text-decoration:none;display:inline-block}dialog a{color:#a3f3ed}dialog p{font-size:.86rem;color:#d8c4d3}dialog .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#message{min-height:1em;color:#ffc399}#status{position:absolute;left:47.75%;top:88%;width:24%;text-align:center;color:#ffd5ae;font-size:clamp(8px,.83cqw,16px);text-shadow:0 1px 3px black}
 @media(max-width:600px) and (orientation:portrait){.fullscreen{display:none}#open span{font-size:8px}#open small{font-size:6px}}
 
