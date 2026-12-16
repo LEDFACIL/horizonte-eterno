@@ -8,13 +8,14 @@
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#08060e;color:#f9e6db;font:16px system-ui,sans-serif}body{display:grid;place-items:center;overflow:hidden}button,input,a{font:inherit}button,a{color:inherit}button,a,input{touch-action:manipulation}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #6cf4ff;outline-offset:3px}button:disabled{opacity:.5;cursor:default}
 #scene{position:relative;width:min(100vw,177.683vh);aspect-ratio:1672/941;isolation:isolate;overflow:hidden;container-type:inline-size;background:#100916 url(cabina.webp) center/100% 100% no-repeat}
 #road,#gauges{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#wheel{position:absolute;left:12.2%;top:40.595%;width:29.844%;pointer-events:none;transform-origin:51% 50%;will-change:transform}
-.head{position:absolute;left:3.9%;top:1.65%;display:grid;gap:.25cqw;color:#e6dfebbc;opacity:.63;text-shadow:0 1px #35315099,0 -1px #e8d8f722}
-.head strong{font:italic 500 clamp(9.6px,1.4448cqw,29.76px)/1.05 Georgia,serif}
+.head,.fullscreen{position:absolute;top:1.65%;color:#e6dfebbc;opacity:.63;text-shadow:0 1px #35315099,0 -1px #e8d8f722}
+.head{left:3.9%;display:grid;gap:.25cqw;text-decoration:none}
+.head strong,.fullscreen{font:italic 500 clamp(9.6px,1.4448cqw,29.76px)/1.05 Georgia,serif}
 .head small{margin-left:.83cqw;color:#dcd4e7a6;font:italic 500 clamp(7.2px,.84cqw,16.8px)/1.2 monospace;letter-spacing:.09em}
 #screen{position:absolute;left:47.61%;top:56.38%;width:23.08%;height:22.60%;border-radius:.67cqw;overflow:hidden;background:#070b12;display:grid;place-items:center}
 #media{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;border-radius:inherit;clip-path:inset(0 round .67cqw)}#media[hidden]{display:none}#media iframe{border:0;display:block;width:384px;height:216px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(var(--fit,1));transform-origin:center}#media video{width:100%;height:100%;object-fit:cover}
 #open{width:100%;height:100%;border:0;background:radial-gradient(ellipse at 55% 110%,#351c43,transparent 70%),linear-gradient(135deg,#101825,#080b12);display:grid;place-content:center;text-align:center;gap:.65cqw;color:#ffe2cb}#open span{font:clamp(11px,1.35cqw,28px) Georgia,serif}#open small{font:clamp(8px,.78cqw,17px) monospace;color:#9ce6eb;letter-spacing:.14em}#open b{margin:auto;display:grid;place-items:center;border:1px solid #86607d;border-radius:50%;width:3cqw;height:3cqw;font-size:1.2cqw;background:#230f29}
-#controls{position:absolute;left:47.25%;top:79.4%;width:24.1%;height:2.6%;display:flex;align-items:stretch;justify-content:center;gap:.23cqw;padding:.15cqw .42cqw;border-radius:0 0 .62cqw .62cqw;background:linear-gradient(#56392f,#241921 22%,#19141b);box-shadow:inset 0 1px #d2866760,0 1px 2px #000}#controls[hidden]{display:none}.fullscreen{border:1px solid #754b48;border-radius:5px;background:#120d18e8;padding:.4em .68em;color:#ffdbc5;font:clamp(8px,.83cqw,18px) monospace}
+#controls{position:absolute;left:47.25%;top:79.4%;width:24.1%;height:2.6%;display:flex;align-items:stretch;justify-content:center;gap:.23cqw;padding:.15cqw .42cqw;border-radius:0 0 .62cqw .62cqw;background:linear-gradient(#56392f,#241921 22%,#19141b);box-shadow:inset 0 1px #d2866760,0 1px 2px #000}#controls[hidden]{display:none}
 .volume{text-align:center;display:grid;gap:.28cqw;place-items:center;flex:none}
 #knob{width:4.4cqw;height:4.4cqw;min-width:27px;min-height:27px;border-radius:50%;border:1px solid #bc7954;position:relative;touch-action:none;background:radial-gradient(circle,#11222b 48%,#433139 49% 57%,#6cdde2 59% 62%,#413440 64% 69%,#16121b 71%);box-shadow:0 0 12px #71e7f255,inset 0 0 10px black;cursor:ns-resize}
 #knob i{position:absolute;inset:13%;transform:rotate(var(--rotation));border-radius:50%;background:conic-gradient(from 40deg,#28252d,#79534b,#25232b,#493139,#28252d);box-shadow:inset 0 0 0 1px #9e7762}#knob i::after{content:'';position:absolute;left:47%;top:8%;width:7%;height:22%;border-radius:2px;background:#adffff;box-shadow:0 0 6px cyan}
@@ -29,7 +30,7 @@
 .trip-details{display:flex;width:100%;justify-content:center;gap:.38cqw}.trip-details span{color:#ffd09d}
 .trip-display canvas{display:block;width:95%;min-height:0;max-height:49%;object-fit:contain}
 .trip-keys{display:flex;gap:.13cqw;height:1.25cqw;min-height:10px}.trip-keys button{flex:1;font-size:clamp(6px,.56cqw,12px)}
-.fullscreen{position:absolute;right:3%;top:6%;font-size:clamp(9px,.85cqw,18px)}
+.fullscreen{right:3.9%;border:0;background:none;padding:0}
 dialog{width:min(92vw,510px);max-height:90vh;overflow:auto;background:#15111e;color:#f9e6db;border:1px solid #805063;border-radius:16px;padding:24px;box-shadow:0 20px 90px #000b}dialog::backdrop{background:#090610b8}dialog h1{font:30px Georgia;margin:0 0 16px}dialog label{display:block;margin:12px 0 6px}dialog input{width:100%;border:1px solid #73566e;border-radius:7px;padding:10px;background:#0c101a;color:white}dialog button,dialog a{border:1px solid #80566a;border-radius:7px;background:#301f34;padding:9px 12px;text-decoration:none;display:inline-block}dialog a{color:#a3f3ed}dialog p{font-size:.86rem;color:#d8c4d3}dialog .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#message{min-height:1em;color:#ffc399}#status{position:absolute;left:47.75%;top:88%;width:24%;text-align:center;color:#ffd5ae;font-size:clamp(8px,.83cqw,16px);text-shadow:0 1px 3px black}
 @media(max-width:600px) and (orientation:portrait){.fullscreen{display:none}#open span{font-size:8px}#open small{font-size:6px}}
 
@@ -69,7 +70,7 @@ dialog{width:min(92vw,510px);max-height:90vh;overflow:auto;background:#15111e;co
 <img id="wheelRim" src="aro.webp" alt="">
 <img id="wheel" src="radios.webp" alt="">
 <canvas id="mirror" width="256" height="68" role="img" aria-label="Vista de la carretera en el retrovisor"></canvas>
-<div class="head"><strong>Horizonte Eterno</strong><small>By www.Lasso-Tech.com</small></div>
+<a class="head" href="https://lasso-tech.com/contacto/" target="_blank" rel="noopener"><strong>Horizonte Eterno</strong><small>By www.Lasso-Tech.com</small></a>
 <button class="fullscreen" id="fs">Pantalla completa</button>
 <section id="screen" aria-label="Pantalla multimedia">
 <button id="open" autofocus><b aria-hidden="true">▶</b><span>Elige qué escuchar</span><small>VIDEO · PLAYLIST</small></button>
