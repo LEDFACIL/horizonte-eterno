@@ -6,11 +6,21 @@ Proyecto de [Lasso-Tech](https://lasso-tech.com/).
 
 ## Cómo iniciar el viaje
 
-[>>> Clic para acceder <<<](https://ledfacil.github.io/horizonte-eterno/)
+[Abrir Horizonte Eterno](https://ledfacil.github.io/horizonte-eterno/)
 
 Abre la pantalla del tablero, pega el enlace de un video o una lista de YouTube y pulsa reproducir. También puedes abrir un archivo de audio o video que tu navegador admita. El tablero ofrece controles de reproducción y volumen, hora local y cronómetro.
 
 En una Smart TV, abre la página con el navegador del televisor. La reproducción empieza con una acción del usuario y la disponibilidad de pantalla completa y del reproductor depende del navegador. Para revisar el proyecto en un computador, ejecuta `python3 -m http.server 8000` desde esta carpeta y abre `http://localhost:8000/`.
+
+## Patrocinios
+
+Durante el viaje aparecen letreros junto a la carretera. Cuando ves **ESPACIO DISPONIBLE**, puedes hacer clic en el letrero para abrir el formulario de contacto de Lasso-Tech.
+
+Si te interesa patrocinar un espacio, escribe a [info@Lasso-Tech.com](mailto:info@Lasso-Tech.com?subject=Patrocinio%20Horizonte%20Eterno) e incluye el nombre de tu proyecto o marca y un enlace.
+
+## Derechos de autor
+
+© 2026 Damián G. Lasso · Lasso-Tech. Todos los derechos reservados sobre el código y los elementos originales de Horizonte Eterno. Para solicitar permiso de reutilización o distribución, escribe a [info@Lasso-Tech.com](mailto:info@Lasso-Tech.com). Los contenidos de terceros conservan sus derechos respectivos.
 
 ## Tecnologías
 
