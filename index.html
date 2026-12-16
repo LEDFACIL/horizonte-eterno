@@ -4,6 +4,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Horizonte Eterno · Synthwave cockpit</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FDC7JBSD51"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-FDC7JBSD51', {allow_google_signals: false, allow_ad_personalization_signals: false});
+</script>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#08060e;color:#f9e6db;font:16px system-ui,sans-serif}body{display:grid;place-items:center;overflow:hidden}button,input,a{font:inherit}button,a{color:inherit}button,a,input{touch-action:manipulation}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #6cf4ff;outline-offset:3px}button:disabled{opacity:.5;cursor:default}
 #scene{position:relative;width:min(100vw,177.683vh);aspect-ratio:1672/941;isolation:isolate;overflow:hidden;container-type:inline-size;background:#100916 url(cabina.webp) center/100% 100% no-repeat}
@@ -108,5 +115,9 @@ dialog{width:min(92vw,510px);max-height:90vh;overflow:auto;background:#15111e;co
 <p id="message" role="status"></p>
 <p>Paste a YouTube URL or choose a local file to play.</p>
 </dialog>
+<script>
+document.getElementById('billboardLink').addEventListener('click', () => gtag('event', 'sponsor_billboard_click'));
+document.querySelector('.head').addEventListener('click', () => gtag('event', 'brand_contact_click'));
+</script>
 <script src="app.js?v=english-date-20261216"></script>
 </html>
